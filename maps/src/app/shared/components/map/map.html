@@ -1,0 +1,66 @@
+<!-- <div>
+  <google-map 
+    #googleMap width="100%" height="500px" 
+    [center]="center" [zoom]="zoom" 
+    [options]="mapOptions" (bounds_changed)="onMapBoundsChanged()"
+    (idle)="onMapIdle()" mapId="AIzaSyCkhxMOik4aI6tgbVky2aDLVm4HrEj8RkM"
+  >
+    <map-marker-clusterer>
+      @for (location of locations; track location) {
+      <map-advanced-marker 
+        [position]="{
+          lat: location.lat,
+          lng: location.lng,
+        }" #marker="mapAdvancedMarker"
+        (mapClick)="changeLocation(location, marker)"></map-advanced-marker>
+      }
+    </map-marker-clusterer>
+
+    Adicione o MapInfoWindow aqui
+    <map-info-window #infoWindow="mapInfoWindow"></map-info-window>
+  </google-map>
+</div>
+
+@if (isLoading) {
+ <div class="loading-indicator">
+  <p>Carregando mais locais..</p>
+ </div>
+} -->
+
+<google-map 
+  #googleMap
+  width="100%" height="500px"
+  mapId="AIzaSyCkhxMOik4aI6tgbVky2aDLVm4HrEj8RkM" 
+  [center]="center" 
+  [zoom]="zoom" 
+  [options]="mapOptions"
+  (bounds_changed)="onMapBoundsChanged()"
+  (idle)="onMapIdle()"
+  (zoom_changed)="onZoomChanged()"
+  class="map">
+
+  <map-marker-clusterer>
+    @for (location of locations; track location) {
+      <map-advanced-marker 
+        [position]="{
+          lat: location.lat,
+          lng: location.lng,
+        }" 
+        #marker="mapAdvancedMarker" 
+        (mapClick)="changeLocation(location, marker)">
+      </map-advanced-marker>
+    }
+  </map-marker-clusterer>
+
+  <map-info-window></map-info-window>
+
+</google-map>
+
+@if (isLoading) {
+<div class="loading-indicator">
+  <p>Aguarde..</p>
+</div>
+}
+
+<!-- Elemento trigger para o Intersection Observer (invisível) -->
+<div class="load-more-trigger"></div>
